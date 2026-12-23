@@ -162,4 +162,20 @@ if (sc) { sc.onclick = () => (box.classList.contains('on') ? close() : open()); 
 tip.onclick = open;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
 setTimeout(() => { if (!started) tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 7000); }, 9000);
+
+/* iPhone keyboard: keep the chat inside the visible area while typing */
+if (window.visualViewport) {
+  const vv = window.visualViewport, mq = matchMedia('(max-width:600px)');
+  const fit = () => {
+    const kb = mq.matches && !box.hidden && innerHeight - vv.height > 120;
+    if (kb) {
+      box.style.setProperty('top', (vv.offsetTop + 6) + 'px', 'important');
+      box.style.setProperty('height', (vv.height - 12) + 'px', 'important');
+      box.style.setProperty('bottom', 'auto', 'important');
+      B.scrollTop = B.scrollHeight;
+    } else ['top', 'height', 'bottom'].forEach(p => box.style.removeProperty(p));
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+  I.addEventListener('focus', () => setTimeout(fit, 300));
+}
 })();
