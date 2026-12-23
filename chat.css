@@ -36,3 +36,5 @@
  .nbot{right:8px;left:8px;width:auto;bottom:126px;height:min(540px,calc(100svh - 150px))}
 }
 @media(prefers-reduced-motion:reduce){.nbot,.nbot-tip,.nbot-fab{transition:none}.nbot-m.typing i{animation:none}}
+
+.nbot-m a{overflow-wrap:anywhere}

@@ -106,7 +106,7 @@ const menu = () => [
 const more = () => bot('Anything else I can help with?', menu(), 350);
 function plan() { bot('Each floor has <b>two 3 BHK homes</b> in a mirror layout: 3 bedrooms with wardrobes, 3 bathrooms, a drawing-cum-dining room, kitchen with utility, and a front balcony on the 60 ft road.', [['See the floor plan', () => go('plans')], ['Send me the PDF', () => ask('Floor plan PDF')], ['Back to menu', more]]); }
 function tour() { bot('You can walk through the home in 360° right on this page: drag to look around, tap arrows to move room to room.', [['Open the 360° tour', () => go('tour')], ['Book a real site visit', () => ask('Site visit')], ['Back to menu', more]]); }
-function loc() { bot('📍 Nakshatra Homes is at <b>Plot No. 2, Khasra No. 857, Mandi, Delhi–Gurugram Road</b>. <a href="https://www.google.com/maps/search/?api=1&query=Plot%20No%202%2C%20Khasra%20No%20857%2C%20Mandi%2C%20Delhi%20Gurugram%20Road" target="_blank" rel="noopener">Open in Google Maps</a>, or ask our team for directions on WhatsApp.', [['Get location on WhatsApp', () => ask('Location & directions')], ['Back to menu', more]]); }
+function loc() { bot('📍 <b>Nakshatra Homes</b><br>Plot No. 2, Khasra No. 857, Mandi, Delhi–Gurugram Road<br>Directly opposite Lingaya’s Lalita Devi Institute of Management &amp; Sciences.<br><br><b>Nearby</b><br>• Chhattarpur Metro: 5 km<br>• IGI Airport: 14 km<br>• Golf Course Road, Gurugram: 14 km<br>• Right on Mandi–Gurugram Road<br><br>📌 Exact pin: <a href="https://maps.google.com/?q=28.443653,77.144516" target="_blank" rel="noopener">maps.google.com/?q=28.443653,77.144516</a>', [['📍 Open in Google Maps', () => { window.open('https://maps.google.com/?q=28.443653,77.144516', '_blank', 'noopener'); bot('Opening the site pin in Google Maps… If it didn’t open, <a href="https://maps.google.com/?q=28.443653,77.144516" target="_blank" rel="noopener">tap here</a>.', [['Get location on WhatsApp', () => ask('Location & directions')], ['Back to menu', more]]); }], ['Get location on WhatsApp', () => ask('Location & directions')], ['Book a site visit', () => ask('Site visit')], ['Back to menu', more]]); }
 function wa() { window.open(waLink("Hi, I'm interested in Nakshatra Homes. Please share details."), '_blank', 'noopener'); bot('Opening WhatsApp… If it didn\'t open, <a href="' + waLink("Hi, I'm interested in Nakshatra Homes.") + '" target="_blank" rel="noopener">tap here</a>.', [['Back to menu', more]]); }
 function ask(interest) {
   lead = { interest, source: 'Chatbot' };
@@ -139,10 +139,10 @@ F.addEventListener('submit', e => {
   if (step === 'when') { lead.when = v; return finish(); }
   const t = v.toLowerCase();
   if (/price|cost|rate|budget|kitna|daam/.test(t)) return ask('Price & availability');
+  if (/where|location|locat|address|addr|map|kahan|kaha|kidhar|pata|direction|reach|route|landmark|nearby|metro|airport|distance/.test(t)) return loc();
   if (/plan|layout|size|area|bhk|sq/.test(t)) return plan();
   if (/visit|see|dekh|site/.test(t)) return ask('Site visit');
   if (/360|tour|virtual|walk/.test(t)) return tour();
-  if (/where|location|address|map|kahan/.test(t)) return loc();
   if (/brochure|pdf|catalog/.test(t)) return ask('Brochure');
   if (/whats|chat|talk|call|agent|baat/.test(t)) return wa();
   if (/loan|emi|bank/.test(t)) return bot('Our team can guide you on home loan options. Leave your number and we will call you.', [['Get loan help', () => ask('Home loan help')], ['Back to menu', more]]);

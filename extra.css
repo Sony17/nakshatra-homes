@@ -382,7 +382,16 @@ header,.hero{background:#fbf8f4!important}
 @media(max-width:960px){.cw .wlgrid.near{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cw .wlgrid.near li{flex-direction:row;text-align:left;padding:9px 10px;gap:8px;align-items:center}.cw .wlgrid.near b{font-size:12px}.cw .wlgrid.near span{font-size:11px}}
 /* Location map image under the Google map */
-.locmap{margin:clamp(20px,3vw,32px) auto 0}
+.locmap{margin:0}
 .locmap a{display:block;max-width:820px;margin:0 auto;background:var(--beige2);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(77,50,32,.16)}
 .locmap img{display:block;width:100%;height:auto;border-radius:8px}
 .locmap figcaption{text-align:center;color:var(--mute);font-size:12.5px;margin-top:10px}
+/* Desktop Location: info + buttons in one row, then Google map and location map side by side */
+@media(min-width:961px){
+.loc3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 28px;align-items:start}
+.loc3 .locinfo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+.loc3 .locinfo>*{grid-column:1}
+.loc3 .locinfo .locbtns{grid-column:2;grid-row:1/span 4;margin:0;flex-wrap:nowrap}
+.loc3 .map .gmap{aspect-ratio:1175/1148;min-height:0}
+.loc3 .locmap a{max-width:none}
+}
