@@ -394,3 +394,4 @@ header,.hero{background:#fbf8f4!important}
 .loc3 .map .gmap{aspect-ratio:1175/1148;min-height:0}
 .loc3 .locmap a{max-width:none}
 }
+.loc .addr .addr-opp{display:inline-block;margin-top:4px;font-size:14px;font-weight:500;color:var(--mute)}

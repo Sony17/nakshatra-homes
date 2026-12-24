@@ -55,8 +55,9 @@ window.nhBrochure = async function () {
     doc.setTextColor(255, 255, 255); doc.setFont('times', 'bold'); doc.setFontSize(28); doc.text('Book your site visit', W / 2, 80, { align: 'center' });
     doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Call / WhatsApp: +91 99107 25986', W / 2, 100, { align: 'center' });
     doc.text('Email: nakshatrahomes01@gmail.com', W / 2, 112, { align: 'center' });
-    doc.setFontSize(11); doc.text('Plot No. 2, Khasra No. 857, Mandi, Delhi-Gurugram Road', W / 2, 126, { align: 'center' });
-    doc.text('nakshatrahomes.com', W / 2, 138, { align: 'center' });
+    doc.setFontSize(11); doc.text('Plot No. 2, Mandi, Main Delhi-Gurugram Road, New Delhi', W / 2, 124, { align: 'center' });
+    doc.text('Opposite Lingaya\'s Lalita Devi Institute of Management & Sciences', W / 2, 131, { align: 'center' });
+    doc.text('nakshatrahomes.com', W / 2, 141, { align: 'center' });
     doc.setFontSize(8.5); doc.text('Images are artist\'s impressions. This brochure is not an offer or contract.', W / 2, 190, { align: 'center' });
     doc.save('Nakshatra-Homes-Brochure.pdf');
     note.textContent = 'Brochure downloaded ✓';
